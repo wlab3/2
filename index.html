@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compiler Design Lab — Click to Copy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #111827;
+        --muted: #6b7280;
+        --primary: #2563eb;
+        --success: #16a34a;
+        --radius: 0.5rem;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 16px;
+        font-weight: 700;
+      }
+      p.desc {
+        margin: 0 0 24px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .grid { grid-template-columns: 1fr 1fr; }
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        background: #fff;
+      }
+      .q-title {
+        margin: 0;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .copy-btn, .file-btn, .title-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #e5e7eb;
+        background: #f9fafb;
+        color: var(--fg);
+        padding: 10px 12px;
+        border-radius: calc(var(--radius) - 2px);
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .title-btn {
+        width: 100%;
+        justify-content: space-between;
+        background: #f3f4f6;
+      }
+      .file-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .hint {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        background: #eef2ff;
+        color: var(--primary);
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #dbeafe;
+      }
+      .toast {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        background: var(--fg);
+        color: var(--bg);
+        padding: 10px 12px;
+        border-radius: var(--radius);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .2s ease, transform .2s ease;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="grid" aria-label="Questions list">
+        <article class="card">
+          <button class="title-btn" data-copy-id="q1">
+            <span class="q-title">Using the LEX tool, develop a lexical analyzer to recognize a few patterns in C (identifiers, constants, comments, operators, etc.). Create a symbol table while recognizing identifiers.</span>
+          </button>
+        </article>
+
+        <article class="card">
+          <button class="title-btn" data-copy-id="q2">
+            <span class="q-title">Implement a Lexical Analyzer using LEX Tool</span>
+          </button>
+        </article>
+
+        <article class="card">
+          <h2 class="q-title">Program to recognize a valid arithmetic expression that uses operator +, -, * and /.</h2>
+          <div class="file-row">
+            <button class="file-btn" data-copy-id="q3-art-expr-l" aria-label="Copy art_expr.l">art_expr.l</button>
+            <button class="file-btn" data-copy-id="q3-art-expr-y" aria-label="Copy art_expr.y">art_expr.y</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="q-title">Program to recognize a valid variable which starts with a letter followed by any number of letters or digits.</h2>
+          <div class="file-row">
+            <button class="file-btn" data-copy-id="q4-valvar-l" aria-label="Copy valvar.l">valvar.l</button>
+            <button class="file-btn" data-copy-id="q4-valvar-y" aria-label="Copy valvar.y">valvar.y</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="q-title">Program to recognize a valid control structures syntax of C language (For loop, while loop, if-else, if-else-if, switch-case, etc.).</h2>
+          <div class="file-row">
+            <button class="file-btn" data-copy-id="q5-control-l" aria-label="Copy control.l">control.l</button>
+            <button class="file-btn" data-copy-id="q5-control-y" aria-label="Copy control.y">control.y</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="q-title">Implementation of calculator using LEX and YACC</h2>
+          <div class="file-row">
+            <button class="file-btn" data-copy-id="q6-cal-l" aria-label="Copy cal.l">cal.l</button>
+            <button class="file-btn" data-copy-id="q6-cal-y" aria-label="Copy cal.y">cal.y</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="q-title">Generate three address code for a simple program using LEX and YACC.</h2>
+          <div class="file-row">
+            <button class="file-btn" data-copy-id="q7-tac-l" aria-label="Copy tac.l">tac.l</button>
+            <button class="file-btn" data-copy-id="q7-tac-y" aria-label="Copy tac.y">tac.y</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="title-btn" data-copy-id="q8">
+            <span class="q-title">Implement type checking using Lex and Yacc.</span>
+          </button>
+        </article>
+
+        <article class="card">
+          <button class="title-btn" data-copy-id="q9">
+            <span class="q-title">Implement simple code optimization techniques (Constant folding, Strength reduction and Algebraic transformation)</span>
+          </button>
+        </article>
+
+        <article class="card">
+          <button class="title-btn" data-copy-id="q10">
+            <span class="q-title">Implement back-end of the compiler for which the three-address code is given as input and the 8086-assembly language code is produced as output.</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <script type="text/plain" id="q1">#include&lt;stdio.h&gt; 
+#include&lt;conio.h&gt;  
+#include&lt;stdlib.h&gt;  
+#include&lt;string.h&gt;  
+struct table 
+{ 
+    char var[10]; int value; 
+}; 
+struct table tbl[20]; int i,j,n; 
+void create(); void modify(); 
+int search(char variable[],int n); void insert(); 
+void display(); void main() 
+{ 
+    int ch,result=0; char v[10]; clrscr(); 
+    do 
+    { 
+        printf("Enter your choice\n1.Create\n2.Insert\n3.Modify\n4.Search\n5.Display\n6.Exit:"); scanf("%d",&ch); 
+        switch(ch) 
+        { 
+            case 1: 
+                create(); break; 
+            case 2: 
+                insert(); break; 
+            case 3: 
+                modify(); break; 
+            case 4: 
+                printf("Enter the variable to be searched for:\n"); scanf("%s",&v); 
+                result=search(v,n); if(result==0) 
+                    printf("The variable does not belong to the table\n"); else 
+                    printf("The location of the variable is %d\nThe value of %s is %d\n",result,tbl[result].var,tbl[result].value); break; 
+            case 5: 
+                display(); break; 
+            case 6: 
+                exit(1); 
+        } 
+    } while(ch!=6); 
+    getch(); 
+} 
+void create() 
+{ 
+    printf("Enter the no. of entries:"); scanf("%d",&n); 
+    printf("Enter the variable and the value:\n"); for(i=1;i&lt;=n;i++) 
+    { 
+        scanf("%s%d",tbl[i].var,&tbl[i].value); 
+        check: if(tbl[i].var[0]&gt;='0'&amp;&amp;tbl[i].var[0]&lt;='9') 
+        { 
+            printf("The variable should start with an alphabet\nEnter correct variable name:\n"); 
+            scanf("%s%d",tbl[i].var,&tbl[i].value); 
+            goto check; 
+        } 
+        for(j=1;j&lt;i;j++) 
+        { 
+            if(strcmp(tbl[i].var,tbl[j].var)==0) 
+            { 
+                printf("The variable already exists.Enter another variable\n"); scanf("%s%d",tbl[i].var,&tbl[i].value); 
+                goto check; 
+            } 
+        } 
+    } 
+    printf("The table after creation is:\n"); display(); 
+} 
+void insert() 
+{ 
+    if(i&gt;=20) 
+        printf("Cannot insert.Table is full\n"); 
+    else 
+    { 
+        n++; 
+        printf("Enter the value and variable\n"); scanf("%s%d",tbl[n].var,&tbl[n].value); 
+        check: if(tbl[n].var[0]&gt;='0'&amp;&amp;tbl[n].var[0]&lt;='9') 
+        { 
+            printf("The variable should start with an alphabet\nEnter correct variable name:\n"); 
+            scanf("%s%d",tbl[n].var,&tbl[n].value); 
+            goto check; 
+        } 
+        for(j=1;j&lt;n;j++) 
+        { 
+            if(strcmp(tbl[j].var,tbl[n].var)==0) 
+            { 
+                printf("The variable already exists.Enter another variable\n"); scanf("%s%d",tbl[n].var,&tbl[n].value); 
+                goto check; 
+            } 
+        } 
+        printf("The table after insertion is:\n"); display(); 
+    } 
+} 
+void modify() 
+{ 
+    char variable[10]; int result=0; 
+    printf("Enter the variable to be modified\n"); scanf("%s",&variable); result=search(variable,n); 
+    if(result==0) 
+        printf("%s does not belong to table\n",variable); 
+    else 
+    { 
+        printf("The current value of the variable %s is %d\nEnter the new variable and its value\n",tbl[result].var,tbl[result].value); scanf("%s%d",tbl[result].var,&tbl[result].value); 
+        check: if(tbl[result].var[0]&gt;='0'&amp;&amp;tbl[result].var[0]&lt;='9') 
+        { 
+            printf("The variable should start with an alphabet\nEnter correct variable name:\n"); 
+            scanf("%s%d",tbl[result].var,&tbl[result].value); 
+            goto check; 
+        } 
+        printf("The table after modification is:\n"); display(); 
+    } 
+} 
+int search(char variable[],int n) 
+{ 
+    int flag=0; for(i=1;i&lt;=n;i++) 
+    { 
+        if(strcmp(tbl[i].var,variable)==0) 
+        { 
+            flag=1; break; 
+        } 
+    } 
+    if(flag==1) 
+        return i; 
+    else 
+        return 0; 
+} 
+void display() 
+{ 
+    printf("VARIABLE\t VALUE\n"); for(i=1;i&lt;=n;i++) 
+        printf("%s\t\t%d\n",tbl[i].var,tbl[i].value); 
+}</script>
+
+    <script type="text/plain" id="q2">#include&lt;stdio.h&gt; 
+#include&lt;string.h&gt; 
+#include&lt;conio.h&gt; 
+#include&lt;ctype.h&gt; 
+ 
+FILE *fp; 
+char delim[14] = { ' ', '\t', '\n', ',', ';', '(', ')', '{', '}', '[', ']', '#', '&lt;', '&gt;' }; 
+char oper[7] = { '+', '-', '*', '/', '%', '=', '!' }; 
+ 
+char key[21][12] = { 
+    "int", "float", "char", "double", "bool", "void", "extern", "unsigned", "goto", 
+    "static", "class", "struct", "for", "if", "else", "return", "register", "long", "while", "do" 
+}; 
+ 
+char predirect[2][12] = { "include", "define" }; 
+char header[6][15] = { "stdio.h", "conio.h", "malloc.h", "process.h", "string.h", "ctype.h" }; 
+ 
+void skipcomment(); 
+void analyze(); 
+ 
+void check(char[]); 
+int isdelim(char); 
+int isop(char); 
+ 
+int fop = 0, numflag = 0, f = 0; 
+char c, ch, sop; 
+ 
+void main() 
+{ 
+    char fname[12]; 
+    clrscr(); 
+    printf("\nEnter filename : "); 
+    scanf("%s", fname); 
+    fp = fopen(fname, "r"); 
+    if (fp == NULL) 
+        printf("\nThe file doesn’t exist."); 
+    else 
+        analyze(); 
+    printf("\nEnd of file\n"); 
+    getch(); 
+} 
+ 
+void analyze() 
+{ 
+    char token[50]; 
+    int j = 0; 
+    while (!feof(fp)) 
+    { 
+        c = getc(fp); 
+        if (c == '/') 
+        { 
+            skipcomment(); 
+        } 
+        else if (c == '\"') 
+            while ((c = getc(fp)) != '\"'); 
+        else if (isalpha(c)) 
+        { 
+            if (numflag == 1) 
+            { 
+                token[j] = '\0'; 
+                check(token); 
+                numflag = 0; 
+                j = 0; 
+                f = 0; 
+            } 
+            token[j] = c; 
+            j++; 
+            f = 1; 
+        } 
+        else if (isalnum(c)) 
+        { 
+            token[j] = c; 
+            j++; 
+        } 
+        else 
+        { 
+            if (numflag == 0) 
+                numflag = 1; 
+            token[j] = c; 
+            j++; 
+            if (isdelim(c)) 
+            { 
+                if (numflag == 1) 
+                { 
+                    token[j] = '\0'; 
+                    check(token); 
+                    numflag = 0; 
+                } 
+                if (f == 1) 
+                { 
+                    token[j] = '\0'; 
+                    numflag = 0; 
+                    check(token); 
+                } 
+                j = 0; 
+                f = 0; 
+                printf("\nDelimitter\t %c", c); 
+            } 
+            else if (isop(c)) 
+            { 
+                if (numflag == 1) 
+                { 
+                    token[j] = '\0'; 
+                    check(token); 
+                    numflag = 0; 
+                    j = 0; 
+                    f = 0; 
+                } 
+                if (f == 1) 
+                { 
+                    token[j] = '\0'; 
+                    numflag = 0; 
+                    check(token); 
+                } 
+                j = 0; 
+                f = 0; 
+                if (fop == 1) 
+                { 
+                    token[j] = '\0'; 
+                    j = 0; 
+                    f = 0; 
+                    numflag = 0; 
+                    check(token); 
+                    fop = 0; 
+                    printf("\nOperator\t %c%c", c, sop); 
+                } 
+                else 
+                    printf("\nOperator\t %c", c); 
+            } 
+            else if (c == '.') 
+            { 
+                token[j] = c; 
+                j++; 
+            } 
+        } 
+    } 
+} 
+ 
+int isdelim(char c) 
+{ 
+    int i; 
+    for (i = 0; i &lt; 14; i++) 
+    { 
+        if (c == delim[i]) 
+            return 1; 
+    } 
+    return 0; 
+} 
+ 
+int isop(char c) 
+{ 
+    int i, j; 
+    char ch; 
+    for (i = 0; i &lt; 7; i++) 
+    { 
+        if (c == oper[i]) 
+        { 
+            ch = getc(fp); 
+            for (j = 0; j &lt; 6; j++) 
+            { 
+                if (ch == oper[j]) 
+                { 
+                    fop = 1; 
+                    sop = ch; 
+                    return 1; 
+                } 
+            } 
+            ungetc(ch, fp); 
+            return 1; 
+        } 
+    } 
+    return 0; 
+} 
+ 
+void check(char t[]) 
+{ 
+    int i; 
+    if (numflag == 1) 
+    { 
+        printf("\nNumber\t\t %s", t); 
+        return; 
+    } 
+    for (i = 0; i &lt; 2; i++) 
+    { 
+        if (strcmp(t, predirect[i]) == 0) 
+        { 
+            printf("\nPreprocessor directive %s", t); 
+            return; 
+        } 
+    } 
+    for (i = 0; i &lt; 6; i++) 
+    { 
+        if (strcmp(t, header[i]) == 0) 
+        { 
+            printf("\nHeader file\t %s", t); 
+            return; 
+        } 
+    } 
+    for (i = 0; i &lt; 21; i++) 
+    { 
+        if (strcmp(key[i], t) == 0) 
+        { 
+            printf("\nKeyword\t\t %s", key[i]); 
+            return; 
+        } 
+    } 
+    printf("\nIdentifier\t %s", t); 
+} 
+ 
+void skipcomment() 
+{ 
+    ch = getc(fp); 
+    if (ch == '/') 
+    { 
+        while ((ch = getc(fp)) != '\n'); 
+    } 
+    else if (ch == '*') 
+    { 
+        while (f == 0) 
+        { 
+            ch = getc(fp); 
+            if (ch == '*') 
+            { 
+                c = getc(fp); 
+                if (c == '/') 
+                    f = 1; 
+            } 
+        } 
+        f = 0; 
+    } 
+}</script>
+
+    <script type="text/plain" id="q3-art-expr-l">//art_expr.l 
+%{ 
+#include&lt;stdio.h&gt; 
+#include "y.tab.h" 
+%} 
+%% 
+[a-zA-Z][0-9a-zA-Z]* {return ID;} 
+[0-9]+               {return DIG;} 
+[ \t]+               {;} 
+.                    {return yytext[0];} 
+\n                   {return 0;} 
+%% 
+int yywrap() 
+{ 
+    return 1; 
+}</script>
+    <script type="text/plain" id="q3-art-expr-y">//art_expr.y 
+%{ 
+#include&lt;stdio.h&gt; 
+%} 
+%token ID DIG 
+%left '+' '-' 
+%left '*' '/' 
+%right UMINUS 
+%% 
+stmt: expn ; 
+expn: expn '+' expn 
+    | expn '-' expn 
+    | expn '*' expn 
+    | expn '/' expn 
+    | '-' expn %prec UMINUS 
+    | '(' expn ')' 
+    | DIG 
+    | ID 
+    ; 
+%% 
+int main() 
+{ 
+    printf("Enter the Expression \n"); 
+    yyparse(); 
+    printf("valid Expression \n"); 
+    return 0; 
+} 
+int yyerror() 
+{ 
+    printf("Invalid Expression"); 
+    exit(0); 
+}</script>
+
+    <script type="text/plain" id="q4-valvar-l">//valvar.l 
+%{ 
+#include "y.tab.h" 
+%} 
+%% 
+[a-zA-Z] {return LET;} 
+[0-9]  {return DIG;} 
+.   {return yytext[0];} 
+\n   {return 0;} 
+%% 
+int yywrap() 
+{ 
+    return 1; 
+}</script>
+    <script type="text/plain" id="q4-valvar-y">//valvar.y 
+%{ 
+#include&lt;stdio.h&gt; 
+%} 
+%token LET DIG 
+%% 
+variable: var 
+; 
+var: var DIG 
+   | var LET 
+   | LET 
+; 
+%% 
+int main() 
+{ 
+    printf("Enter the variable:\n"); 
+    yyparse(); 
+    printf("Valid variable \n"); 
+    return 0; 
+} 
+int yyerror() 
+{ 
+    printf("Invalid variable \n"); 
+    exit(0); 
+}</script>
+
+    <script type="text/plain" id="q5-control-l">control.l 
+%{ 
+#include "y.tab.h" 
+%} 
+ 
+%% 
+"if"        { return IF; } 
+"else"      { return ELSE; } 
+"for"       { return FOR; } 
+"while"     { return WHILE; } 
+"switch"    { return SWITCH; } 
+"case"      { return CASE; } 
+"default"   { return DEFAULT; } 
+[a-zA-Z_][a-zA-Z0-9_]*    { return ID; } 
+[0-9]+      { return NUM; } 
+"{"         { return LBRACE; } 
+"}"         { return RBRACE; } 
+"("         { return LPAREN; } 
+")"         { return RPAREN; } 
+":"         { return COLON; } 
+";"         { return SEMICOLON; } 
+"=="        { return EQ; } 
+"<="        { return LE; } 
+">="        { return GE; } 
+"<"         { return LT; } 
+">"         { return GT; } 
+"="         { return ASSIGN; } 
+[ \t\n]     { /* skip whitespace */ } 
+.           { return yytext[0]; } 
+ 
+%% 
+ 
+int yywrap() { return 1; }</script>
+    <script type="text/plain" id="q5-control-y">control.y 
+%{ 
+#include &lt;stdio.h&gt; 
+#include &lt;stdlib.h&gt; 
+%} 
+ 
+%token IF ELSE FOR WHILE SWITCH CASE DEFAULT 
+%token ID NUM 
+%token LBRACE RBRACE LPAREN RPAREN COLON SEMICOLON 
+%token EQ LE GE LT GT ASSIGN 
+ 
+%% 
+ 
+program: 
+    stmt_list 
+; 
+ 
+stmt_list: 
+    stmt_list stmt 
+  | stmt 
+; 
+ 
+stmt: 
+    if_stmt 
+  | while_stmt 
+  | for_stmt 
+  | switch_stmt 
+; 
+ 
+if_stmt: 
+    IF LPAREN cond RPAREN stmt 
+  | IF LPAREN cond RPAREN stmt ELSE stmt 
+; 
+ 
+while_stmt: 
+    WHILE LPAREN cond RPAREN stmt 
+; 
+ 
+for_stmt: 
+    FOR LPAREN ID ASSIGN NUM SEMICOLON cond SEMICOLON ID ASSIGN ID RPAREN stmt 
+; 
+ 
+switch_stmt: 
+    SWITCH LPAREN ID RPAREN LBRACE case_list RBRACE 
+; 
+ 
+case_list: 
+    case_list CASE NUM COLON stmt 
+  | case_list DEFAULT COLON stmt 
+  | CASE NUM COLON stmt 
+  | DEFAULT COLON stmt 
+; 
+ 
+cond: 
+    ID relop NUM 
+; 
+ 
+relop: 
+    EQ | LE | GE | LT | GT 
+; 
+ 
+%% 
+ 
+int main() { 
+    printf("Enter a C control structure syntax:\n"); 
+    yyparse(); 
+    printf("Valid control structure syntax.\n"); 
+    return 0; 
+} 
+ 
+int yyerror(char *s) { 
+    printf("Invalid control structure syntax.\n"); 
+    return 0; 
+}</script>
+
+    <script type="text/plain" id="q6-cal-l">cal.l 
+%{ 
+#include &lt;ctype.h&gt; 
+#include &lt;stdio.h&gt; 
+#define YYSTYPE double 
+%} 
+%option noyywrap 
+ 
+%% 
+ 
+[0-9]+ { yylval = atof(yytext); return NUM; } 
+\n|. { return yytext[0]; } 
+ 
+%%</script>
+    <script type="text/plain" id="q6-cal-y">cal.y 
+%{ 
+#include &lt;ctype.h&gt; 
+#include &lt;stdio.h&gt; 
+#define YYSTYPE double 
+%} 
+ 
+%token NUM 
+%left '+' '-' 
+%left '*' '/' 
+%right UMINUS 
+ 
+%% 
+ 
+Statment: E { printf("Answer: %g \n", $$); } 
+        | Statment '\n' 
+        ; 
+ 
+E : E '+' E     { $$ = $1 + $3; } 
+  | E '-' E     { $$ = $1 - $3; } 
+  | E '*' E     { $$ = $1 * $3; } 
+  | E '/' E     { $$ = $1 / $3; } 
+  | NUM 
+  ; 
+%%</script>
+
+    <script type="text/plain" id="q7-tac-l">tac.l 
+%{ 
+#include "y.tab.h" 
+%} 
+ 
+%% 
+[a-zA-Z][a-zA-Z0-9]*  { yylval.str = strdup(yytext); return ID; } 
+[0-9]+                { yylval.str = strdup(yytext); return NUM; } 
+[\t\n ]+              { /* skip spaces */ } 
+.                     { return yytext[0]; } 
+%% 
+ 
+int yywrap() { 
+    return 1; 
+}</script>
+    <script type="text/plain" id="q7-tac-y">tac.y 
+%{ 
+#include &lt;stdio.h&gt; 
+#include &lt;stdlib.h&gt; 
+#include &lt;string.h&gt; 
+ 
+int tempCount = 1; 
+char temp[10]; 
+ 
+typedef struct { 
+    char* str; 
+} YYSTYPE; 
+ 
+#define YYSTYPE YYSTYPE 
+ 
+void printTAC(char* result, char* op1, char* operator, char* op2) { 
+    printf("%s = %s %s %s\n", result, op1, operator, op2); 
+} 
+ 
+void printAssign(char* var, char* val) { 
+    printf("%s = %s\n", var, val); 
+} 
+%} 
+ 
+%token ID NUM 
+%left '+' '-' 
+%left '*' '/' 
+ 
+%% 
+stmt: ID '=' expr  { printAssign($1.str, $3.str); } 
+    ; 
+ 
+expr: expr '+' expr { 
+            sprintf(temp, "t%d", tempCount++); 
+            printTAC(temp, $1.str, "+", $3.str); 
+            $$ = strdup(temp); 
+       } 
+    | expr '-' expr { 
+            sprintf(temp, "t%d", tempCount++); 
+            printTAC(temp, $1.str, "-", $3.str); 
+            $$ = strdup(temp); 
+       } 
+    | expr '*' expr { 
+            sprintf(temp, "t%d", tempCount++); 
+            printTAC(temp, $1.str, "*", $3.str); 
+            $$ = strdup(temp); 
+       } 
+    | expr '/' expr { 
+            sprintf(temp, "t%d", tempCount++); 
+            printTAC(temp, $1.str, "/", $3.str); 
+            $$ = strdup(temp); 
+       } 
+    | ID    { $$ = $1; } 
+    | NUM   { $$ = $1; } 
+    ; 
+%% 
+ 
+int main() { 
+    printf("Enter the expression:\n"); 
+    yyparse(); 
+    return 0; 
+} 
+ 
+int yyerror(char* s) { 
+    printf("Error: %s\n", s); 
+    return 0; 
+}</script>
+
+    <script type="text/plain" id="q8">#include &lt;stdio.h&gt; 
+#include &lt;string.h&gt; 
+#include &lt;stdlib.h&gt; 
+ 
+int count = 0, i = 0, j = 0, l = 0; 
+char key[4][12] = {"int", "float", "char", "double"}; 
+char dstr[100][100], estr[100][100]; 
+char token[100], resultvardt[100], arg1dt[100], arg2dt[100]; 
+ 
+struct table { 
+    char var[10]; 
+    char dt[10]; 
+} tbl[20]; 
+ 
+void entry(char *declaration); 
+int check(char[]); 
+int search(char[]); 
+void typecheck(char *expression); 
+ 
+int main() { 
+    printf("\nIMPLEMENTATION OF TYPE CHECKING\n"); 
+ 
+    printf("\nDECLARATIONS (END to finish):\n"); 
+    while (1) { 
+        printf("\t"); 
+        gets(dstr[i]); 
+        if (strcmp(dstr[i], "END") == 0) break; 
+        entry(dstr[i]); 
+        i++; 
+    } 
+ 
+    printf("\nEXPRESSIONS (END to finish):\n"); 
+    while (1) { 
+        printf("\t"); 
+        gets(estr[l]); 
+        if (strcmp(estr[l], "END") == 0) break; 
+        l++; 
+    } 
+ 
+    printf("\nSEMANTIC ANALYZER (TYPE CHECKING):\n"); 
+    for (i = 0; i &lt; l; i++) { 
+        typecheck(estr[i]); 
+    } 
+ 
+    return 0; 
+} 
+ 
+void entry(char *declaration) { 
+    char datatype[10], varname[10]; 
+    sscanf(declaration, "%s %[^;];", datatype, varname); 
+ 
+    if (!check(datatype)) { 
+        printf("Invalid datatype: %s\n", datatype); 
+        return; 
+    } 
+ 
+    if (search(varname) != -1) { 
+        printf("The variable '%s' is already declared\n", varname); 
+        return; 
+    } 
+ 
+    strcpy(tbl[count].dt, datatype); 
+    strcpy(tbl[count].var, varname); 
+    count++; 
+} 
+ 
+int check(char t[]) { 
+    for (int in = 0; in &lt; 4; in++) { 
+        if (strcmp(key[in], t) == 0) { 
+            return 1; 
+        } 
+    } 
+    return 0; 
+} 
+ 
+int search(char variable[]) { 
+    for (int i = 0; i &lt; count; i++) { 
+        if (strcmp(tbl[i].var, variable) == 0) { 
+            return i; 
+        } 
+    } 
+    return -1; 
+} 
+ 
+void typecheck(char *expression) { 
+    char result[10], op1[10], op2[10], operator; 
+    sscanf(expression, "%s = %s %c %[^;];", result, op1, &operator, op2); 
+ 
+    int rIndex = search(result); 
+    int o1Index = search(op1); 
+    int o2Index = search(op2); 
+ 
+    if (rIndex == -1) { 
+        printf("Undefined variable: %s\n", result); 
+        return; 
+    } 
+ 
+    if (o1Index == -1) { 
+        printf("Undefined variable: %s\n", op1); 
+        return; 
+    } 
+ 
+    if (o2Index == -1) { 
+        printf("Undefined variable: %s\n", op2); 
+        return; 
+    } 
+ 
+    strcpy(resultvardt, tbl[rIndex].dt); 
+    strcpy(arg1dt, tbl[o1Index].dt); 
+    strcpy(arg2dt, tbl[o2Index].dt); 
+ 
+    if (strcmp(arg1dt, arg2dt) == 0) { 
+        if (strcmp(resultvardt, arg1dt) == 0) { 
+            printf("No type mismatch in expression: %s\n", expression); 
+        } else { 
+            printf("Type mismatch: Lvalue and Rvalue must be same in '%s'\n", expression); 
+        } 
+    } else { 
+        printf("Type mismatch between operands in '%s'\n", expression); 
+    } 
+}</script>
+
+    <script type="text/plain" id="q9">#include &lt;stdio.h&gt; 
+#include &lt;string.h&gt; 
+#include &lt;ctype.h&gt; 
+#include &lt;stdlib.h&gt; 
+ 
+char code[100][100]; 
+ 
+int main() { 
+    FILE *fp; 
+    int i = 0; 
+ 
+    printf("Enter Three Address Code (end with CTRL+Z on Windows or CTRL+D on Linux):\n"); 
+ 
+    // Write input to a file 
+    fp = fopen("infile.txt", "w"); 
+    char ch; 
+    while ((ch = getchar()) != EOF) { 
+        fputc(ch, fp); 
+    } 
+    fclose(fp); 
+ 
+    // Read from file and store each line 
+    fp = fopen("infile.txt", "r"); 
+    printf("\nUnoptimized Code:\n"); 
+    while (fgets(code[i], sizeof(code[i]), fp)) { 
+        printf("%s", code[i]); 
+        i++; 
+    } 
+    fclose(fp); 
+ 
+    int lines = i; 
+ 
+    printf("\nOptimized Code:\n"); 
+    for (i = 0; i &lt; lines; i++) { 
+        char lhs, op1, op2, opr; 
+        int val1, val2, res; 
+        if (sscanf(code[i], "%c=%c%c%c;", &lhs, &op1, &opr, &op2) == 4) { 
+            if (isdigit(op1) &amp;&amp; isdigit(op2)) { 
+                val1 = op1 - '0'; 
+                val2 = op2 - '0'; 
+ 
+                switch (opr) { 
+                    case '+': res = val1 + val2; break; 
+                    case '-': res = val1 - val2; break; 
+                    case '*': res = val1 * val2; break; 
+                    case '/': res = val2 != 0 ? val1 / val2 : 0; break; 
+                    default: res = 0; break; 
+                } 
+ 
+                printf("%c=%d;\t// Constant Folding\n", lhs, res); 
+            } else if ((opr == '*' &amp;&amp; op2 == '1') || (opr == '/' &amp;&amp; op2 == '1')) { 
+                printf("%c=%c;\t// Algebraic Simplification (X*1 or X/1)\n", lhs, op1); 
+            } else if (opr == '*' &amp;&amp; op2 == '2') { 
+                printf("%c=%c+%c;\t// Strength Reduction (X*2 to X+X)\n", lhs, op1, op1); 
+            } else { 
+                printf("%s", code[i]); // No optimization 
+            } 
+        } else { 
+            printf("%s", code[i]); // Invalid or unoptimized format 
+        } 
+    } 
+ 
+    return 0; 
+}</script>
+
+    <script type="text/plain" id="q10">#include &lt;stdio.h&gt; 
+#include &lt;string.h&gt; 
+#include &lt;ctype.h&gt; 
+ 
+void generateAssembly(char line[]) { 
+    char result[10], op1[10], op2[10], operator; 
+ 
+    int matched = sscanf(line, "%s = %s %c %s", result, op1, &operator, op2); 
+ 
+    if (matched == 4) { 
+        // It's an arithmetic operation 
+        printf("MOV AX, %s\n", op1); 
+ 
+        switch (operator) { 
+            case '+': 
+                printf("ADD AX, %s\n", op2); 
+                break; 
+            case '-': 
+                printf("SUB AX, %s\n", op2); 
+                break; 
+            case '*': 
+                printf("MUL %s\n", op2); // Unsigned multiplication 
+                break; 
+            case '/': 
+                printf("MOV DX, 0\n"); // Clear DX before DIV 
+                printf("MOV BX, %s\n", op2); 
+                printf("DIV BX\n"); 
+                break; 
+        } 
+        printf("MOV %s, AX\n", result); 
+    } else { 
+        // It's a simple assignment: x = y 
+        sscanf(line, "%s = %s", result, op1); 
+        printf("MOV AX, %s\n", op1); 
+        printf("MOV %s, AX\n", result); 
+    } 
+ 
+    printf("\n"); 
+} 
+ 
+int main() { 
+    char tac[100][100]; 
+    int n, i; 
+ 
+    printf("Enter number of three-address code lines: "); 
+    scanf("%d", &n); 
+    getchar(); // clear newline 
+ 
+    printf("Enter the three-address code:\n"); 
+    for (i = 0; i &lt; n; i++) { 
+        fgets(tac[i], sizeof(tac[i]), stdin); 
+        tac[i][strcspn(tac[i], "\n")] = '\0'; // remove newline 
+    } 
+ 
+    printf("\nGenerated 8086 Assembly Code:\n\n"); 
+    for (i = 0; i &lt; n; i++) { 
+        generateAssembly(tac[i]); 
+    } 
+ 
+    return 0; 
+}</script>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+    <script>
+      (function () {
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+          toast.textContent = msg || 'Copied to clipboard';
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 1200);
+        }
+
+        function decodeEntities(str) {
+          const div = document.createElement('div');
+          div.innerHTML = str;
+          return div.textContent || div.innerText || '';
+        }
+
+        function stripPropertyWrappers(s) {
+          s = s.replace(/^[\s\S]*?<property>\s*/i, '');
+          s = s.replace(/\s*<\/property>[\s\S]*$/i, '');
+          s = s.replace(/<\/?[^>]+>/g, '');
+          return s;
+        }
+
+        function cleanArtifacts(raw) {
+          let s = decodeEntities(raw);
+
+          if (/<property>/i.test(s)) {
+            s = stripPropertyWrappers(s);
+          }
+
+          const lines = s.replace(/\r\n?/g, '\n').split('\n').map(l => l.replace(/\s+$/,''));
+
+          const dropLine = (l) => {
+            if (/^\s*(?:\/\/\s*)?(art_expr\.l|art_expr\.y|valvar\.l|valvar\.y|control\.l|control\.y|cal\.l|cal\.y|tac\.l|tac\.y)\s*$/i.test(l)) return true;
+            if (/^\s*\d+\s*$/.test(l)) return true;
+            if (/^\s*(EX\.?NO:|DATE:|OUTPUT|RESULT|SAMPLE\s+(INPUT|OUTPUT)|PROGRAM\b)/i.test(l)) return true;
+            if (/^\s*(text|CopyEdit)\s*$/i.test(l)) return true;
+            return false;
+          };
+
+          const kept = lines.filter(l => !dropLine(l));
+
+          while (kept.length && kept[0].trim() === '') kept.shift();
+          while (kept.length && kept[kept.length - 1].trim() === '') kept.pop();
+
+          return kept.join('\n');
+        }
+
+        async function copyFromId(id) {
+          const src = document.getElementById(id);
+          if (!src) {
+            showToast('Source not found');
+            return;
+          }
+          const raw = src.textContent;
+          const text = cleanArtifacts(raw);
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('Copied to clipboard');
+          } catch (err) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Copied to clipboard');
+            } catch (e) {
+              showToast('Copy failed');
+            } finally {
+              document.body.removeChild(ta);
+            }
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const t = e.target.closest('[data-copy-id]');
+          if (!t) return;
+          const id = t.getAttribute('data-copy-id');
+          copyFromId(id);
+        });
+      })();
+    </script>
+  </body>
+</html>
